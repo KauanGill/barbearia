@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LÂMINA — Barber Club</title>
+  <meta name="claude:search" content="Site demonstrativo de uma barbearia fictícia chamada LÂMINA, em estilo esportivo e escuro com tipografia gigante. Traz um poste de barbeiro 3D em WebGL, smooth scroll, letreiros que reagem à rolagem, serviços em rolagem horizontal, cartões empilhados e um formulário de agendamento interativo. Parecido com sites de marcas de energia e esportes radicais." />
+  <meta name="description" content="LÂMINA Barber Club — precisão, ritual e atitude." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2307070a'/%3E%3Cpath d='M8 32 L32 8' stroke='%23ff2b2b' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script>
+    // Failsafe: se o JS principal não iniciar em 6s, libera a página em vez de travar no loading.
+    setTimeout(function () {
+      if (!window.__laminaReady) {
+        var p = document.querySelector('.preloader');
+        if (p) p.style.display = 'none';
+        document.body.classList.remove('is-loading');
+        console.warn('LÂMINA: o script principal não iniciou. Rode com "npm run dev" ou abra dist/index.html.');
+      }
+    }, 6000);
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- PRELOADER -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__panels"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="preloader__inner">
+      <div class="preloader__label mono">LÂMINA / BARBER CLUB — INICIALIZANDO</div>
+      <div class="preloader__count">000</div>
+      <div class="preloader__bar"><span></span></div>
+      <div class="preloader__label mono preloader__label--r">AFIANDO A LÂMINA…</div>
+    </div>
+  </div>
+
+  <!-- CURSOR / FX -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"><em class="cursor__text"></em></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-cursor="Topo">
+      <svg viewBox="0 0 40 40" class="nav__mark"><path d="M6 34 L34 6 M10 34 L34 10" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="9" cy="9" r="4" fill="var(--red)"/></svg>
+      <span>LÂMINA</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#servicos" data-hover>Serviços</a>
+      <a href="#ritual" data-hover>Ritual</a>
+      <a href="#time" data-hover>Time</a>
+      <a href="#agendar" data-hover>Contato</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__clock mono"><i class="live"></i> SP <b data-clock>00:00:00</b></span>
+      <a href="#agendar" class="btn btn--red magnetic" data-cursor="Bora"><span>Agendar</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas class="hero__canvas"></canvas>
+      <div class="hero__glow"></div>
+
+      <div class="hero__meta mono">
+        <span class="reveal-up">EST. 2026</span>
+        <span class="reveal-up">23°33'S / 46°38'W</span>
+        <span class="reveal-up">CHAIR 01 — 06 ONLINE</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span data-split>CORTE</span></span>
+        <span class="line line--outline"><span data-split>SEM</span><em class="hero__badge reveal-up mono">/ Navalha<br/>& Atitude</em></span>
+        <span class="line line--red"><span data-split>LIMITES.</span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__lead reveal-up">Barbearia de alta performance. Precisão milimétrica, toalha quente, navalha afiada e um ambiente feito pra quem não aceita o comum.</p>
+        <a href="#manifesto" class="hero__scroll reveal-up" data-cursor="Desce">
+          <span class="mono">SCROLL</span>
+          <span class="hero__scroll-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Destaques">
+      <div class="marquee__row">
+        <div class="marquee__track">
+          <span>FADE</span><i>✦</i><span class="o">NAVALHA</span><i>✦</i><span>BARBA</span><i>✦</i><span class="o">PIGMENTAÇÃO</span><i>✦</i><span>FREESTYLE</span><i>✦</i>
+          <span>FADE</span><i>✦</i><span class="o">NAVALHA</span><i>✦</i><span>BARBA</span><i>✦</i><span class="o">PIGMENTAÇÃO</span><i>✦</i><span>FREESTYLE</span><i>✦</i>
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--red">
+        <div class="marquee__track">
+          <span>NO LIMITS</span><i>●</i><span>SÓ ATITUDE</span><i>●</i><span>FULL SEND</span><i>●</i><span>SEM FILA</span><i>●</i>
+          <span>NO LIMITS</span><i>●</i><span>SÓ ATITUDE</span><i>●</i><span>FULL SEND</span><i>●</i><span>SEM FILA</span><i>●</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto">
+      <span class="tag mono">( 01 — Manifesto )</span>
+      <p class="manifesto__text" data-words>Não é só um corte. É precisão de milímetro, ritual de toalha quente e lâmina afiada. Cada detalhe é treinado como esporte de alta performance — e o atleta é você.</p>
+      <div class="manifesto__foot mono">
+        <span>→ Sem pressa. Sem erro.</span>
+        <span>Agendamento em 30s</span>
+      </div>
+    </section>
+
+    <!-- SERVICES: HORIZONTAL -->
+    <section class="services" id="servicos">
+      <div class="services__head">
+        <span class="tag mono">( 02 — Serviços )</span>
+        <div class="services__bar"><span></span></div>
+      </div>
+      <div class="services__track">
+        <div class="services__intro">
+          <h2 class="big">O MENU<br/><span class="outline">DA LÂMINA</span></h2>
+          <p>Arrasta pro lado. Cada serviço é executado por um especialista, com produtos premium e tempo dedicado.</p>
+        </div>
+
+        <article class="card" data-cursor="Agendar" data-service="Corte Signature">
+          <div class="card__num">01</div>
+          <div class="card__art"><svg viewBox="0 0 120 120"><circle cx="35" cy="85" r="16"/><circle cx="85" cy="85" r="16"/><path d="M45 72 L95 10 M75 72 L25 10"/></svg></div>
+          <div class="card__body">
+            <h3>Corte Signature</h3>
+            <p>Consultoria de visagismo, corte na tesoura ou máquina, lavagem e finalização.</p>
+            <div class="card__meta mono"><span>45 MIN</span><b>R$ 70</b></div>
+          </div>
+        </article>
+
+        <article class="card card--red" data-cursor="Agendar" data-service="Barba Terapia">
+          <div class="card__num">02</div>
+          <div class="card__art"><svg viewBox="0 0 120 120"><path d="M20 30 Q60 120 100 30"/><path d="M35 40 Q60 95 85 40"/><circle cx="60" cy="22" r="6"/></svg></div>
+          <div class="card__body">
+            <h3>Barba Terapia</h3>
+            <p>Toalha quente, óleo de pré-barba, navalha e balm hidratante. Ritual completo.</p>
+            <div class="card__meta mono"><span>40 MIN</span><b>R$ 55</b></div>
+          </div>
+        </article>
+
+        <article class="card" data-cursor="Agendar" data-service="Combo Full Send">
+          <div class="card__num">03</div>
+          <div class="card__art"><svg viewBox="0 0 120 120"><rect x="20" y="20" width="80" height="80" rx="4"/><path d="M20 60 H100 M60 20 V100"/><circle cx="60" cy="60" r="14"/></svg></div>
+          <div class="card__body">
+            <h3>Combo Full Send</h3>
+            <p>Corte + barba + sobrancelha + bebida da casa. A experiência completa.</p>
+            <div class="card__meta mono"><span>80 MIN</span><b>R$ 115</b></div>
+          </div>
+        </article>
+
+        <article class="card" data-cursor="Agendar" data-service="Navalhado">
+          <div class="card__num">04</div>
+          <div class="card__art"><svg viewBox="0 0 120 120"><path d="M15 75 L80 30 L105 40 L40 90 Z"/><path d="M80 30 L100 15"/></svg></div>
+          <div class="card__body">
+            <h3>Navalhado</h3>
+            <p>Acabamento zero na navalha, contorno afiado e degradê perfeito.</p>
+            <div class="card__meta mono"><span>50 MIN</span><b>R$ 80</b></div>
+          </div>
+        </article>
+
+        <article class="card card--gold" data-cursor="Agendar" data-service="Pigmentação">
+          <div class="card__num">05</div>
+          <div class="card__art"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="8"/></svg></div>
+          <div class="card__body">
+            <h3>Pigmentação</h3>
+            <p>Cobertura de falhas na barba e cabelo com pigmento natural de alta fixação.</p>
+            <div class="card__meta mono"><span>30 MIN</span><b>R$ 45</b></div>
+          </div>
+        </article>
+
+        <article class="card" data-cursor="Agendar" data-service="Freestyle">
+          <div class="card__num">06</div>
+          <div class="card__art"><svg viewBox="0 0 120 120"><path d="M10 60 Q30 20 50 60 T90 60 T110 40"/><path d="M10 80 Q30 40 50 80 T90 80"/></svg></div>
+          <div class="card__body">
+            <h3>Freestyle</h3>
+            <p>Desenhos e riscos personalizados. Sua ideia, nossa lâmina.</p>
+            <div class="card__meta mono"><span>30 MIN</span><b>R$ 35</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat"><b data-count="12480">0</b><span class="mono">Cortes executados</span></div>
+      <div class="stat"><b data-count="4.9" data-decimals="1">0</b><span class="mono">Nota média / 5</span></div>
+      <div class="stat"><b data-count="6">0</b><span class="mono">Cadeiras de elite</span></div>
+      <div class="stat"><b data-count="98" data-suffix="%">0</b><span class="mono">Voltam em 30 dias</span></div>
+    </section>
+
+    <!-- RITUAL: STACKED CARDS -->
+    <section class="ritual" id="ritual">
+      <div class="ritual__head">
+        <span class="tag mono">( 03 — O Ritual )</span>
+        <h2 class="big" data-reveal-lines>QUATRO ETAPAS.<br/><span class="outline">ZERO DESCUIDO.</span></h2>
+      </div>
+      <div class="ritual__stack">
+        <div class="rcard" style="--i:0"><span class="rcard__n">01</span><div><h3>Diagnóstico</h3><p>Formato de rosto, tipo de fio, rotina. A gente entende antes de cortar.</p></div><span class="rcard__t mono">05 MIN</span></div>
+        <div class="rcard rcard--red" style="--i:1"><span class="rcard__n">02</span><div><h3>Preparação</h3><p>Lavagem com massagem, toalha quente e produtos que preparam o fio e a pele.</p></div><span class="rcard__t mono">10 MIN</span></div>
+        <div class="rcard rcard--light" style="--i:2"><span class="rcard__n">03</span><div><h3>Execução</h3><p>Tesoura, máquina e navalha. Precisão de cirurgião, ritmo de piloto.</p></div><span class="rcard__t mono">30 MIN</span></div>
+        <div class="rcard rcard--gold" style="--i:3"><span class="rcard__n">04</span><div><h3>Finalização</h3><p>Styling, dicas de manutenção e uma foto pro feed. Você sai outro.</p></div><span class="rcard__t mono">05 MIN</span></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team" id="time">
+      <div class="team__head">
+        <span class="tag mono">( 04 — O Time )</span>
+        <p>Passa o mouse. Conheça quem segura a navalha.</p>
+      </div>
+      <ul class="team__list">
+        <li class="member" data-name="Rafa" data-role="Head Barber" data-color="#ff2b2b" data-cursor="Ver"><span class="mono">01</span><h3>Rafa “Navalha”</h3><em>Fade & Navalhado</em><span class="mono">12 anos</span></li>
+        <li class="member" data-name="Duda" data-role="Beard Master" data-color="#d4b15a" data-cursor="Ver"><span class="mono">02</span><h3>Duda Costa</h3><em>Barba Terapia</em><span class="mono">8 anos</span></li>
+        <li class="member" data-name="Kaio" data-role="Freestyle Artist" data-color="#3d5afe" data-cursor="Ver"><span class="mono">03</span><h3>Kaio Lins</h3><em>Freestyle & Desenho</em><span class="mono">6 anos</span></li>
+        <li class="member" data-name="Théo" data-role="Visagista" data-color="#f2efe9" data-cursor="Ver"><span class="mono">04</span><h3>Théo Martins</h3><em>Visagismo & Tesoura</em><span class="mono">10 anos</span></li>
+      </ul>
+      <div class="preview" aria-hidden="true">
+        <div class="preview__inner">
+          <span class="preview__initial">R</span>
+          <span class="preview__role mono">Head Barber</span>
+          <div class="preview__lines"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="booking" id="agendar">
+      <div class="booking__head">
+        <span class="tag mono">( 05 — Agendamento )</span>
+        <h2 class="big">SENTA NA<br/><span class="red">CADEIRA.</span></h2>
+      </div>
+
+      <form class="booking__form" novalidate>
+        <div class="step">
+          <span class="step__label mono">01 / Serviço</span>
+          <div class="chips" data-group="service">
+            <button type="button" class="chip" data-value="Corte Signature" data-price="70">Corte Signature <b>R$70</b></button>
+            <button type="button" class="chip" data-value="Barba Terapia" data-price="55">Barba Terapia <b>R$55</b></button>
+            <button type="button" class="chip" data-value="Combo Full Send" data-price="115">Combo Full Send <b>R$115</b></button>
+            <button type="button" class="chip" data-value="Navalhado" data-price="80">Navalhado <b>R$80</b></button>
+            <button type="button" class="chip" data-value="Pigmentação" data-price="45">Pigmentação <b>R$45</b></button>
+            <button type="button" class="chip" data-value="Freestyle" data-price="35">Freestyle <b>R$35</b></button>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__label mono">02 / Dia</span>
+          <div class="days" data-group="day"></div>
+        </div>
+        <div class="step">
+          <span class="step__label mono">03 / Horário</span>
+          <div class="times" data-group="time"></div>
+        </div>
+        <div class="step step--inputs">
+          <span class="step__label mono">04 / Você</span>
+          <label class="field"><input type="text" name="name" placeholder=" " required /><span>Seu nome</span></label>
+          <label class="field"><input type="tel" name="phone" placeholder=" " required /><span>WhatsApp</span></label>
+        </div>
+
+        <aside class="summary">
+          <span class="mono">RESUMO</span>
+          <dl>
+            <div><dt>Serviço</dt><dd data-sum="service">—</dd></div>
+            <div><dt>Dia</dt><dd data-sum="day">—</dd></div>
+            <div><dt>Hora</dt><dd data-sum="time">—</dd></div>
+          </dl>
+          <div class="summary__total"><span class="mono">TOTAL</span><b data-sum="price">R$ 0</b></div>
+          <button type="submit" class="btn btn--red btn--block magnetic" data-cursor="Fechou"><span>Confirmar horário</span></button>
+          <p class="summary__msg mono" aria-live="polite"></p>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <!-- SUCCESS OVERLAY -->
+  <div class="success" aria-hidden="true">
+    <div class="success__inner">
+      <span class="mono">CONFIRMADO ✓</span>
+      <h2 class="big">TÁ MARCADO.</h2>
+      <p class="success__detail"></p>
+      <div class="success__code mono"></div>
+      <button class="btn btn--ghost success__close" data-cursor="Fechar"><span>Voltar</span></button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <span class="mono">ENDEREÇO</span>
+        <p>Rua Augusta, 0000<br/>São Paulo — SP</p>
+      </div>
+      <div>
+        <span class="mono">HORÁRIO</span>
+        <p>Seg–Sáb · 09h às 21h<br/>Dom · Fechado</p>
+      </div>
+      <div>
+        <span class="mono">SOCIAL</span>
+        <p><a href="#" data-hover>Instagram</a><br/><a href="#" data-hover>TikTok</a></p>
+      </div>
+      <a href="#top" class="footer__up magnetic" data-cursor="Topo">↑</a>
+    </div>
+    <div class="footer__giant" aria-hidden="true"><span data-split>LÂMINA</span></div>
+    <div class="footer__bottom mono">
+      <span>© 2026 LÂMINA BARBER CLUB — PROJETO EXEMPLO</span>
+      <span>FEITO COM THREE.JS · GSAP · LENIS</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
